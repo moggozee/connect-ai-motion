@@ -277,6 +277,7 @@ await expectErr(film(beat({kind: 'kit/photo-kenburns', src: './input/nope.jpg', 
   const rt = path.join(home, '.connect-ai', 'connect-ai-motion', JSON.parse(fs.readFileSync(path.join(KIT, 'package.json'), 'utf8')).version);
   assert.deepEqual(calls, ['ci'], 'npm ci from npm-shrinkwrap.json');
   assert.ok(fs.existsSync(path.join(rt, 'bin', 'cli.mjs')) && fs.existsSync(path.join(rt, 'npm-shrinkwrap.json')) && fs.existsSync(path.join(rt, '.runtime.json')));
+  assert.ok(fs.existsSync(path.join(rt, 'package-lock.json')), 'npm 12 does not read npm-shrinkwrap.json: the lock is there under the name it reads');
   const md = fs.readFileSync(path.join(home, '.claude/skills/connect-ai-motion/SKILL.md'), 'utf8');
   assert.ok(md.includes(JSON.stringify(path.join(rt, 'bin', 'cli.mjs'))) && md.includes('npx -y connect-ai-motion@'), 'the skill names the runtime and a pinned fallback');
   assert.ok(fs.existsSync(path.join(home, '.claude/skills/connect-ai-motion/NOTICE.md')));
