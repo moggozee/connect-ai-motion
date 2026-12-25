@@ -414,4 +414,16 @@ await expectErr(film(beat({kind: 'kit/photo-kenburns', src: './input/nope.jpg', 
   assert.deepEqual(bad, []);
   ok('package files: no home paths, emails, keys, voice or video files, no co-author lines');
 }
+{
+  const bare = [];
+  const look = (d) => { for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+    const f = path.join(d, e.name);
+    if (/^(\.|node_modules$|tests$|CHANGELOG)/.test(e.name)) continue;
+    if (e.isDirectory()) look(f);
+    else if (/\.(md|mjs|js|json|html)$/.test(e.name) && /npx(<\/i>|\.cmd)?( -y| --yes)? github:/.test(fs.readFileSync(f, 'utf8'))) bare.push(path.relative(KIT, f));
+  } };
+  look(KIT);
+  assert.deepEqual(bare, []);
+  ok('every GitHub command we show opens on npm 12 too (--allow-git=root)');
+}
 console.log(`\n${n} tests passed.`);
